@@ -23,7 +23,7 @@ jobs:
         run: |
           forge settings set usage-analytics false || true
           if grep -q '00000000-0000-0000-0000-000000000000' manifest.yml; then
-            forge register --non-interactive --accept-terms --personal "Context Radar for Jira"
+            forge register --non-interactive --accept-terms -s 9333acee-c176-473f-83fd-984b2151349e "Context Radar for Jira"
             git config user.name "github-actions"
             git config user.email "actions@github.com"
             git add manifest.yml
