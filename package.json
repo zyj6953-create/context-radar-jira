@@ -1,0 +1,21 @@
+{
+  "dependencies": {
+    "@forge/api": "^4.0.0",
+    "@forge/bridge": "^4.0.0",
+    "@forge/react": "^11.0.0",
+    "@forge/resolver": "^1.6.0",
+    "react": "^18.3.1"
+  },
+  "description": "Context Radar for Jira - a Forge issue panel that scores delivery risk from live issue context and tells you the next action.",
+  "engines": {
+    "node": ">=18"
+  },
+  "license": "MIT",
+  "name": "context-radar-for-jira",
+  "private": true,
+  "scripts": {
+    "lint": "forge lint",
+    "test": "node --test test/risk.test.mjs"
+  },
+  "version": "1.0.0"
+}

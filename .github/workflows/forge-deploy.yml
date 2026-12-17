@@ -1,0 +1,40 @@
+name: Forge deploy
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    env:
+      FORGE_EMAIL: zyj6953@gmail.com
+      FORGE_API_TOKEN: ${{ secrets.FORGE_API_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Install deps and Forge CLI
+        run: |
+          npm install
+          npm install -g @forge/cli@latest
+          forge --version
+      - name: Register app if needed
+        run: |
+          if grep -q '00000000-0000-0000-0000-000000000000' manifest.yml; then
+            forge register --non-interactive --accept-terms "Context Radar for Jira"
+            git config user.name "github-actions"
+            git config user.email "actions@github.com"
+            git add manifest.yml
+            git commit -m "Register Forge app id" || true
+            git push || true
+          fi
+          grep -A2 '^app:' manifest.yml
+      - name: Lint and deploy production
+        run: |
+          forge lint --non-interactive || true
+          forge deploy --non-interactive -e production
+      - name: Install on own Jira site
+        run: |
+          forge install --non-interactive -e production --site yijiezhang-codegeist2026.atlassian.net --product jira --confirm-scopes || forge install --non-interactive -e production --site yijiezhang-codegeist2026.atlassian.net --product jira --confirm-scopes --upgrade
+          forge install list --non-interactive -e production || true

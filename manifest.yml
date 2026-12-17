@@ -1,0 +1,26 @@
+modules:
+  jira:issuePanel:
+    - key: context-radar-panel
+      resource: main
+      resolver:
+        function: resolver
+      render: native
+      title: Context Radar
+      icon: https://developer.atlassian.com/platform/forge/images/icons/issue-panel-icon.svg
+  function:
+    - key: resolver
+      handler: index.handler
+resources:
+  - key: main
+    path: src/frontend/index.jsx
+permissions:
+  scopes:
+    - read:jira-work
+app:
+  runtime:
+    name: nodejs22.x
+    memoryMB: 256
+    architecture: arm64
+  # TODO after `forge register` / `forge create`: replace with your real app id, e.g.
+  # id: ari:cloud:ecosystem::app/xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx
+  id: ari:cloud:ecosystem::app/00000000-0000-0000-0000-000000000000
