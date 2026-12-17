@@ -21,6 +21,7 @@ jobs:
           forge --version
       - name: Register app if needed
         run: |
+          forge settings set usage-analytics false || true
           if grep -q '00000000-0000-0000-0000-000000000000' manifest.yml; then
             forge register --non-interactive --accept-terms "Context Radar for Jira"
             git config user.name "github-actions"
